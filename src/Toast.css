@@ -1,0 +1,205 @@
+/* ============================================================
+   Toast.css — Styles for the Toast notification component
+   ============================================================ */
+
+/* --- Position containers --- */
+.toast-container {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-container.top-right {
+  top: 20px;
+  right: 20px;
+  align-items: flex-end;
+}
+
+.toast-container.top-left {
+  top: 20px;
+  left: 20px;
+  align-items: flex-start;
+}
+
+.toast-container.bottom-right {
+  bottom: 20px;
+  right: 20px;
+  align-items: flex-end;
+}
+
+.toast-container.bottom-left {
+  bottom: 20px;
+  left: 20px;
+  align-items: flex-start;
+}
+
+/* --- Toast base --- */
+.toast {
+  min-width: 280px;
+  max-width: 380px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.15);
+  pointer-events: all;
+  position: relative;
+  /* animation assigned via JS class toggling */
+}
+
+/* --- Type colour schemes --- */
+.toast.success { background-color: #16a34a; }
+.toast.error   { background-color: #dc2626; }
+.toast.warning { background-color: #d97706; }
+.toast.info    { background-color: #2563eb; }
+
+/* --- Icon --- */
+.toast-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* --- Message --- */
+.toast-message {
+  flex: 1;
+  word-break: break-word;
+}
+
+/* --- Close button --- */
+.toast-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0 0 8px;
+  flex-shrink: 0;
+  margin-top: -1px;
+  transition: color 0.15s ease;
+}
+
+.toast-close:hover {
+  color: #ffffff;
+}
+
+/* ============================================================
+   Slide-in animations — one per corner
+   ============================================================ */
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInBottomRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInBottomLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(20px); }
+}
+
+/* Slide-in state classes */
+.toast.slide-in-right       { animation: slideInRight 0.3s ease forwards; }
+.toast.slide-in-left        { animation: slideInLeft 0.3s ease forwards; }
+.toast.slide-in-bottom-right { animation: slideInBottomRight 0.3s ease forwards; }
+.toast.slide-in-bottom-left  { animation: slideInBottomLeft 0.3s ease forwards; }
+
+/* Fade-out state class — applied just before unmount */
+.toast.fade-out {
+  animation: fadeOut 0.35s ease forwards;
+}
+
+/* ============================================================
+   ToastDemo styles
+   ============================================================ */
+
+.toast-demo {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background-color: #0f172a;
+  padding: 40px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.toast-demo h1 {
+  color: #f1f5f9;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.toast-demo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.toast-demo-grid button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #ffffff;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.toast-demo-grid button:hover  { opacity: 0.88; }
+.toast-demo-grid button:active { transform: scale(0.97); }
+
+.btn-success { background-color: #16a34a; }
+.btn-error   { background-color: #dc2626; }
+.btn-warning { background-color: #d97706; }
+.btn-info    { background-color: #2563eb; }
+
+.toast-demo-position {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast-demo-position label {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.toast-demo-position select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #f1f5f9;
+  font-size: 14px;
+  cursor: pointer;
+}
